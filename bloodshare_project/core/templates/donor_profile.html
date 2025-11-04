@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="profile-page">
+  <div class="container">
+    <div class="profile-header">
+      <div class="profile-info">
+        <!-- Display initials as avatar -->
+        <div class="profile-avatar">{{ donor.user.first_name.0|default:'-' }}{{ donor.user.last_name.0|default:'' }}</div>
+        <h2>{{ donor.user.get_full_name }}</h2>
+        <a href="{% url 'edit_profile' %}" class="btn-edit">Edit Profile</a>
+      </div>
+
+      <div class="donation-history-widget">
+        <div class="widget-header">
+          <h3>Donation History</h3>
+          <!-- This is the new button -->
+          <a href="{% url 'add_donation' %}" class="btn-add-donation" title="Add New Donation">+ Add</a>
+        </div>
+        
+        {% for donation in donations %}
+          <div class="history-item">
+            <span class="date">{{ donation.donation_date|date:"d M Y" }}</span>
+            <span class="location">{{ donation.location|truncatechars:20 }}</span>
+            <span class="units">{{ donation.units }} Unit</span>
+          </div>
+        {% empty %}
+          <p class="no-donations">You haven't logged any donations yet.</p>
+          <a href="{% url 'add_donation' %}" class="btn-add-donation full-width">Log Your First Donation</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="profile-details">
+      <h3>About</h3>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="label">Full Name</span>
+          <span class="value">{{ donor.user.get_full_name }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Email</span>
+          <span class="value">{{ donor.user.email }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">District</span>
+          <span class="value">{{ donor.district.name|default:'-' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Phone Number</span>
+          <span class="value">{{ donor.phone_number }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Pincode</span>
+          <span class="value">{{ donor.pincode }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Age</span>
+          <span class="value">{{ donor.age }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Blood Group</span>
+          <span class="value blood-group-badge">{{ donor.blood_group }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Address</span>
+          <span class="value">{{ donor.address }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Last Donation Date</span>
+          <span class="value">{{ donor.last_donation_date|date:"d-m-Y"|default:"Never" }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 
+    <div class="calendar-section">
+      <h3>December 2020</h3>
+      ... Calendar implementation here ...
+    </div> 
+    -->
+  </div>
+</div>
+
+<style>
+.profile-page {
+  padding: 80px 0;
+  background: #f8f9fa;
+  min-height: 70vh;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.profile-info {
+  flex-basis: 50%;
+  min-width: 300px;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  background: #b82a46;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.profile-info h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.btn-edit {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #000;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-top: 15px;
+}
+.btn-edit:hover {
+  background: #333;
+}
+
+.donation-history-widget {
+  background: #f8f9fa;
+  padding: 20px 30px;
+  border-radius: 8px;
+  flex-basis: 40%;
+  min-width: 300px;
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.widget-header h3 {
+  margin: 0;
+}
+
+.btn-add-donation {
+  display: inline-block;
+  background: #000;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+}
+.btn-add-donation:hover {
+  background: #333;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+.history-item .date {
+  font-weight: 500;
+}
+.history-item .location {
+  color: #555;
+}
+.history-item .units {
+  font-weight: 600;
+}
+
+.no-donations {
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+  padding: 20px 0;
+}
+.full-width {
+  width: 100%;
+  border-radius: 8px;
+  height: auto;
+  line-height: inherit;
+  padding: 12px;
+  font-size: 14px;
+}
+
+
+.profile-details {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.profile-details h3 {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-item .label {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.detail-item .value {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.blood-group-badge {
+  font-weight: 700;
+  color: #b82a46;
+  font-size: 1.1rem;
+}
+</style>
+{% endblock %}
+
+

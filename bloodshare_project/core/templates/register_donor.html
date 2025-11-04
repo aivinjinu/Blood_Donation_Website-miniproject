@@ -1,0 +1,291 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register As Donor - BloodShare{% endblock %}
+
+{% block content %}
+<section class="register-page-header">
+    <div class="container">
+        <h1>Register As Donor</h1>
+    </div>
+</section>
+
+<section class="register-page-content">
+    <div class="container">
+        <form method="post" class="register-form-themed">
+            {% csrf_token %}
+
+            <!-- === Form-Wide Errors === -->
+            <!-- This will show errors like "Passwords do not match" -->
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger" role="alert">
+                    {% for error in form.non_field_errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="form-grid">
+                
+                <!-- Full Name -->
+                <div class="form-group span-2">
+                    <label for="{{ form.first_name.id_for_label }}">Full Name</label>
+                    <div class="name-row">
+                        <input type="text" name="first_name" maxlength="100" required id="id_first_name" value="{{ form.first_name.value|default_if_none:'' }}">
+                        <input type="text" name="last_name" maxlength="100" required id="id_last_name" value="{{ form.last_name.value|default_if_none:'' }}">
+                    </div>
+                    {% if form.first_name.errors %}<div class="form-error">{{ form.first_name.errors }}</div>{% endif %}
+                    {% if form.last_name.errors %}<div class="form-error">{{ form.last_name.errors }}</div>{% endif %}
+                </div>
+
+                <!-- Phone Number -->
+                <div class="form-group">
+                    <label for="{{ form.phone_number.id_for_label }}">Phone Number</label>
+                    {{ form.phone_number }}
+                    {% if form.phone_number.errors %}<div class="form-error">{{ form.phone_number.errors }}</div>{% endif %}
+                </div>
+
+                <!-- E-mail -->
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">E-mail</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}<div class="form-error">{{ form.email.errors }}</div>{% endif %}
+                </div>
+
+                <!-- Address -->
+                <div class="form-group span-2">
+                    <label for="{{ form.address.id_for_label }}">Address</label>
+                    {{ form.address }}
+                    {% if form.address.errors %}<div class="form-error">{{ form.address.errors }}</div>{% endif %}
+                </div>
+
+                <!-- Age -->
+             <div class="form-group">
+    <label for="{{ form.date_of_birth.id_for_label }}">Date of Birth</label>
+    {{ form.date_of_birth }}
+    </div>
+
+                <!-- Blood Group -->
+                <div class="form-group">
+                    <label for="{{ form.blood_group.id_for_label }}">Blood Group</label>
+                    {{ form.blood_group }}
+                    {% if form.blood_group.errors %}<div class="form-error">{{ form.blood_group.errors }}</div>{% endif %}
+                </div>
+
+                <!-- State -->
+                <div class="form-group">
+                    <label for="{{ form.state.id_for_label }}">State</label>
+                    {{ form.state }}
+                    {% if form.state.errors %}<div class="form-error">{{ form.state.errors }}</div>{% endif %}
+                </div>
+
+                <!-- District -->
+                <div class="form-group">
+                    <label for="{{ form.district.id_for_label }}">District</label>
+                    {{ form.district }}
+                    {% if form.district.errors %}<div class="form-error">{{ form.district.errors }}</div>{% endif %}
+                </div>
+
+                <!-- Pincode -->
+                <div class="form-group">
+                    <label for="{{ form.pincode.id_for_label }}">Pincode</label>
+                    {{ form.pincode }}
+                    {% if form.pincode.errors %}<div class="form-error">{{ form.pincode.errors }}</div>{% endif %}
+                </div>
+
+                <!-- Last Donation -->
+                <div class="form-group">
+                    <label>Last Donation (Optional)</label>
+                    <div class="donation-row">
+                        {{ form.last_donation_month }}
+                        {{ form.last_donation_year }}
+                    </div>
+                </div>
+
+                <!-- Username -->
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}<div class="form-error">{{ form.username.errors }}</div>{% endif %}
+                </div>
+
+                <div><!-- This empty div is for grid alignment --></div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="{{ form.password1.id_for_label }}">Password</label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}<div class="form-error">{{ form.password1.errors }}</div>{% endif %}
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}<div class="form-error">{{ form.password2.errors }}</div>{% endif %}
+                </div>
+
+            </div> <!-- end form-grid -->
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="confirm-check" required>
+                <label for="confirm-check">I confirm that all the information provided above is accurate and complete.</label>
+            </div>
+
+            <div class="submit-row">
+                <button type="submit" class="btn-submit-themed">Submit ✓</button>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+<style>
+    /* ... (all the theme styles from before) ... */
+    
+    .register-page-header {
+        background: linear-gradient(135deg, #b82a46 0%, #7b0b2a 100%);
+        color: white;
+        padding: 50px 0;
+    }
+    .register-page-header h1 {
+        font-size: 2.5rem;
+    }
+
+    .register-page-content {
+        padding: 60px 0;
+        background-color: #f8f9fa;
+    }
+
+    .register-form-themed {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .form-group.span-2 {
+        grid-column: span 2;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .form-group textarea {
+        min-height: 80px;
+        resize: vertical;
+    }
+
+    .name-row, .donation-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 25px 0;
+    }
+    .checkbox-group input[type="checkbox"] {
+        width: auto;
+    }
+
+    .submit-row {
+        text-align: right;
+    }
+
+    .btn-submit-themed {
+        background: #000;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    .btn-submit-themed:hover {
+        background: #333;
+    }
+
+    /* === NEW STYLES FOR ERRORS === */
+    .form-error {
+        color: #D8000C; /* Red */
+        font-size: 0.9em;
+        font-weight: 500;
+        margin-top: 5px;
+    }
+    .form-error ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+    .form-group input:invalid,
+    .form-group textarea:invalid {
+        /* You can add styles for browser-side validation if you want */
+    }
+    .alert-danger {
+        background-color: #fddede;
+        color: #D8000C;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    .alert-danger ul {
+        margin: 0;
+        padding: 0;
+        list-style-type: none;
+    }
+    
+    /* Make input fields with errors have a red border */
+    .form-group input.is-invalid,
+    .form-group select.is-invalid,
+    .form-group textarea.is-invalid {
+        border-color: #D8000C;
+    }
+
+    /* Make form single-column on mobile */
+    @media (max-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        .form-group.span-2 {
+            grid-column: span 1;
+        }
+    }
+</style>
+
+{% endblock %}
+
+

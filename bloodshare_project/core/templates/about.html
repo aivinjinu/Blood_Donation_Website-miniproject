@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="about-page">
+  <div class="page-header">
+    <div class="container">
+      <h1>About BloodShare</h1>
+      <p>Our mission is to connect donors and recipients, saving lives one donation at a time.</p>
+    </div>
+  </div>
+
+  <div class="container content-section">
+    <div class="content-row">
+      <div class="content-text">
+        <h2>Our Mission</h2>
+        <p>At BloodShare, we believe that a single act of kindness can create a ripple effect of change. Our platform is built on a simple yet powerful idea: to bridge the gap between those in need of blood and the generous donors willing to help. We are dedicated to creating a seamless, accessible, and community-driven network that makes blood donation easy, transparent, and impactful.</p>
+        <p>We strive to eliminate the panic and desperation that often accompany a search for blood. By leveraging technology, we connect hospitals, blood banks, and individual recipients with a vast network of verified donors, ensuring that safe and timely help is always just a few clicks away.</p>
+      </div>
+      <div class="content-image">
+        <!-- Placeholder image related to donation or community -->
+        <img src="https://placehold.co/500x350/b82a46/FFFFFF?text=Our+Community" alt="Community illustration">
+      </div>
+    </div>
+
+    <div class="content-row reverse">
+      <div class="content-text">
+        <h2>What We Do</h2>
+        <p>BloodShare is more than just a directory; it's a complete ecosystem designed to manage and facilitate blood donations efficiently.</p>
+        <ul>
+          <li><strong>Find Donors & Banks:</strong> Our primary service allows recipients to instantly search for verified donors and nearby blood banks by blood group and location.</li>
+          <li><strong>Donor Profiles:</strong> We provide donors with a personal profile to manage their donation history, track their eligibility, and update their availability.</li>
+          <li><strong>Community-Driven:</strong> We partner with organizations like NCC, NSS, and other groups to host donation drives and build a strong community of regular donors.</li>
+          <li><strong>Verification & Safety:</strong> While we have removed OTP for easier registration in this demo, our full-scale model is built to ensure every donor is verified, promoting a safe and reliable network.</li>
+        </ul>
+      </div>
+      <div class="content-image">
+        <!-- Placeholder image related to technology or connection -->
+        <img src="https://placehold.co/500x350/eeeeee/333333?text=Our+Platform" alt="Platform illustration">
+      </div>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <div class="container">
+      <h2>Meet Our Team</h2>
+      <p>We are a small, dedicated team passionate about making a difference.</p>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="team-avatar"></div>
+          <h4>Aivin Jinu</h4>
+          <p>Founder</p>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar"></div>
+          <h4>Akhil Alex</h4>
+          <p>Lead Developer</p>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar"></div>
+          <h4>Akshay K.S</h4>
+          <p>Community Outreach</p>
+        </div>
+         <div class="team-member">
+          <div class="team-avatar"></div>
+          <h4>Akshita Shaji</h4>
+          <p>Designer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- This uses similar styles to the other pages for consistency -->
+<style>
+.about-page {
+  padding-bottom: 80px;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #b82a46 0%, #7b0b2a 60%, #581023 100%);
+  padding: 60px 0;
+  color: white;
+  margin-bottom: 60px;
+}
+
+.page-header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+.page-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 600px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.content-section {
+  max-width: 1000px;
+}
+
+.content-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.content-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.content-text {
+  flex: 1;
+  min-width: 300px;
+}
+.content-text h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+.content-text p, .content-text li {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 15px;
+}
+.content-text ul {
+  list-style: none;
+  padding-left: 0;
+}
+.content-text li {
+  position: relative;
+  padding-left: 30px;
+}
+.content-text li::before {
+  content: '✓';
+  color: #b82a46;
+  font-weight: 700;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.content-image {
+  flex: 1;
+  min-width: 300px;
+}
+.content-image img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.team-section {
+  background: #f8f9fa;
+  padding: 60px 0;
+  text-align: center;
+}
+.team-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+.team-section > .container > p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+.team-member {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  flex-basis: 250px;
+}
+.team-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #eee;
+  margin: 0 auto 20px auto;
+  background-image: url('https://placehold.co/100x100/cccccc/888888?text=Team');
+  background-size: cover;
+}
+.team-member h4 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+.team-member p {
+  font-size: 0.9rem;
+  color: #b82a46;
+  font-weight: 500;
+}
+</style>
+{% endblock %}
+

@@ -1,0 +1,8 @@
+Django
+Pillow
+python-decouple
+django-crispy-forms
+crispy-bootstrap4
+django-phonenumber-field
+phonenumbers
+twilio

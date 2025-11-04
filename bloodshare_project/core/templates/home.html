@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}BloodShare – Save Life Donate Blood{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Donate Blood, Save Life!</h1>
+            <p class="subtitle">Your single donation can save up to three lives. Be a hero to someone in need. Join our community of lifesavers today.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'find_blood' %}" class="btn btn-primary">Find Blood</a>
+                <a href="{% url 'register_donor' %}" class="btn btn-secondary">Register as Donor</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <!-- You can add a relevant image here if you have one in your static/images folder -->
+            <!-- <img src="{% static 'images/hero-image.png' %}" alt="Blood Donation"> -->
+            <span class="hero-icon-placeholder">🩸</span>
+        </div>
+    </div>
+</section>
+
+<!-- Info Section -->
+<section class="info-section">
+    <div class="container">
+        <div class="info-box">
+            <i class="fas fa-search"></i>
+            <h3>Search Donors</h3>
+            <p>Quickly find compatible blood donors in your city. Filter by blood group and location.</p>
+        </div>
+        <div class="info-box">
+            <i class="fas fa-user-plus"></i>
+            <h3>Register Now</h3>
+            <p>Become a registered donor. Your information will be kept secure and you'll be notified of needs.</p>
+        </div>
+        <div class="info-box">
+            <i class="fas fa-hospital"></i>
+            <h3>Blood Banks</h3>
+            <p>Find a list of blood banks and organizations near you, ready to help.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Become a Donor</h2>
+        <p>Registration is simple, and you can manage your availability. Join us in this noble cause.</p>
+        <a href="{% url 'register_donor' %}" class="btn btn-primary-light">Register Now</a>
+    </div>
+</section>
+
+<!-- Local style block for this page only -->
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #b82a46 0%, #7b0b2a 100%);
+        color: white;
+        padding: 100px 0;
+    }
+    .hero-section .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .hero-content {
+        flex: 1;
+        max-width: 600px;
+    }
+    .hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+    .hero-content .subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        opacity: 0.9;
+    }
+    .hero-buttons .btn {
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        display: inline-block;
+        margin-right: 15px;
+        transition: all 0.3s ease;
+    }
+    .btn-primary {
+        background: white;
+        color: #b82a46;
+    }
+    .btn-primary:hover {
+        background: #f0f0f0;
+    }
+    .btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+    }
+    .btn-secondary:hover {
+        background: white;
+        color: #b82a46;
+    }
+
+    .hero-icon-placeholder {
+        font-size: 15rem;
+        opacity: 0.1;
+    }
+
+    .info-section {
+        padding: 80px 0;
+    }
+    .info-section .container {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+    }
+    .info-box {
+        flex: 1;
+        text-align: center;
+        background: #f9f9f9;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .info-box i {
+        font-size: 2.5rem;
+        color: #b82a46;
+        margin-bottom: 20px;
+    }
+    .info-box h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .cta-section {
+        background: #f8f9fa;
+        padding: 80px 0;
+        text-align: center;
+    }
+    .cta-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+    .cta-section p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+    }
+    .btn-primary-light {
+        text-decoration: none;
+        padding: 14px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        background: #000;
+        color: white;
+    }
+    .btn-primary-light:hover {
+        background: #333;
+    }
+</style>
+
+{% endblock %}
+
+

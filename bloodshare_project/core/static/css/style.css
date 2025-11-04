@@ -1,0 +1,151 @@
+/* =======================
+   GLOBAL RESET / HELPERS
+   ======================= */
+:root{
+  --bg-dark: #1b242c;
+  --maroon-1:#b82a46;
+  --maroon-2:#7b0b2a;
+  --muted:#8f93a0;
+  --container: 1180px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  color:#111;
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+/* =======================
+   NAVBAR
+   ======================= */
+.navbar{
+  position:relative;
+  width:100%;
+  z-index:120;
+  background:transparent;
+}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 24px;
+  max-width:var(--container);
+  margin:0 auto;
+}
+.nav-left{flex:1}
+.nav-center{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:36px;align-items:center; z-index:100;}
+.nav-right{flex:1;display:flex;justify-content:flex-end}
+.logo{font-weight:700;display:flex;align-items:center;gap:8px}
+.brand{font-weight:700}
+.nav-link{color:#111;text-decoration:none;font-weight:600;padding:6px 0;position:relative}
+.nav-link.active{border-bottom:3px solid #111;padding-bottom:8px}
+.login-btn{border:1px solid #111;padding:8px 16px;border-radius:8px;background:#fff;font-weight:600;cursor:pointer}
+
+/* ensure nav sits above blob */
+.navbar,.nav-inner,.nav-center,.nav-left,.nav-right{z-index:130}
+
+/* small screens: convert nav to inline left */
+@media (max-width:900px){
+  .nav-center{position:static;transform:none;gap:18px;margin-left:20px}
+  .nav-right{display:none}
+  .nav-inner{padding:12px}
+}
+
+/* =======================
+   HERO
+   ======================= */
+.hero{position:relative;min-height:780px;overflow:visible}
+.blood-bg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.blood-bg svg{width:100%;height:100%;display:block}
+
+/* hero content floats right */
+.hero-inner{position:relative;z-index:5}
+.hero-content{max-width:520px;margin-left:auto;padding:120px 24px 80px 24px; color:#fff}
+
+/* *** MAKE HERO TEXT WHITE as requested *** */
+.hero-eyebrow{color:rgba(255,255,255,0.85);font-weight:700;letter-spacing:0.6px;margin-bottom:8px}
+.hero-title{font-size:44px;line-height:1.02;margin:6px 0 16px;font-weight:800;color: #000000 }
+.hero-desc{color: #000000 ;line-height:1.6;font-size:15px;margin-bottom:22px}
+
+/* CTAs */
+.hero-ctas{display:flex;gap:14px}
+.btn-primary{background:#000;color:#fff;padding:12px 26px;border-radius:12px;font-weight:700;text-decoration:none;border:none;display:inline-block}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff;padding:10px 22px;border-radius:10px;display:inline-block}
+
+/* small screens */
+@media (max-width:700px){
+  .hero-content{padding:80px 18px 40px 18px;text-align:center}
+  .hero-title{font-size:28px}
+  .nav-center{display:none}
+  .login-btn{display:block}
+}
+
+/* =======================
+   MISSION
+   ======================= */
+.mission{padding:72px 0;background:transparent}
+.mission-card{background:#fff;padding:28px;border-radius:10px;box-shadow:0 18px 48px rgba(0,0,0,0.06);max-width:900px;margin:0 auto}
+.mission-card h3{margin-bottom:10px}
+
+/* =======================
+   COLLABORATORS
+   ======================= */
+.collaborators{padding:80px 24px 40px}
+.collab-row{display:flex;gap:26px;justify-content:flex-start;align-items:center;max-width:var(--container);margin:18px auto}
+.collab-card{width:170px;height:120px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;color:#ddd;font-weight:700;box-shadow:0 30px 70px rgba(0,0,0,0.04)}
+
+/* =======================
+   HOW TO GET BLOOD
+   ======================= */
+.how{padding:60px 24px 90px}
+.how-stage{position:relative;max-width:var(--container);margin:0 auto}
+.ecg-svg{position:absolute;left:50%;transform:translateX(-50%);top:40px;width:70%;pointer-events:none;z-index:1}
+.bubbles{display:flex;gap:140px;justify-content:center;align-items:flex-start;z-index:3;position:relative;padding-top:40px;flex-wrap:wrap}
+.bubble{width:170px;height:170px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;box-shadow:0 26px 48px rgba(0,0,0,0.06)}
+.bnum{position:absolute;left:50%;transform:translateX(-50%);top:-22px;width:46px;height:46px;border-radius:50%;border:3px solid #111;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.bicon svg{width:48px;height:48px;margin-bottom:10px}
+.bubble p{font-size:13px;color:#666;line-height:1.4;margin-top:6px;max-width:120px}
+
+/* =======================
+   FOOTER
+   ======================= */
+.site-footer{background:var(--bg-dark);color:#fff;padding:60px 8%}
+.footer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;flex-wrap:wrap}
+.footer-logo{font-size:38px}
+.footer-cta{display:flex;align-items:center;gap:20px}
+.footer-cta p{font-size:18px}
+.footer-donate-btn{background:#fff;color:var(--bg-dark);border-radius:8px;padding:10px 30px;border:none;font-weight:700;cursor:pointer}
+.footer-main{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.06);padding-top:36px}
+.footer-subscribe{min-width:300px}
+.footer-subscribe h4{margin-bottom:12px;color:#fff}
+.subscribe-box{display:flex;align-items:center}
+.footer-subscribe input{padding:10px 12px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.08);color:#fff;width:260px}
+.footer-subscribe button{background:#f8bfc7;border:none;padding:10px 14px;border-radius:8px;margin-left:8px;cursor:pointer}
+.footer-links{display:flex;gap:40px;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.footer-links h4{color:#f8bfc7;margin-bottom:10px}
+.footer-links li{list-style:none;color:#d1d1d1;margin-bottom:8px}
+.footer-bottom{margin-top:36px;border-top:1px solid rgba(255,255,255,0.06);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.footer-bottom a{color:#9aa0a6;margin-right:18px;text-decoration:none}
+.social-icons a{color:#fff;margin-left:18px;font-size:18px}
+
+/* =======================
+   RESPONSIVE ADJUSTMENTS
+   ======================= */
+@media (max-width:980px){
+  .collab-row{justify-content:center}
+  .nav-center{display:none}
+  .nav-right{display:flex}
+}
+@media (max-width:700px){
+  .hero-content{padding:60px 18px 40px 18px;width:100%;text-align:center}
+  .hero-desc{font-size:14px}
+  .bubbles{gap:40px}
+  .ecg-svg{display:none}
+  .footer-main{flex-direction:column;gap:24px}
+  .footer-links{justify-content:flex-start}
+}

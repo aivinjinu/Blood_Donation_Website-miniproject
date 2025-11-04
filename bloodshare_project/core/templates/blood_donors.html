@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="results-page">
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" disabled>Blood Donors</button>
+      <a href="{% url 'blood_banks' %}" class="tab">Blood Banks</a>
+    </div>
+
+    {% if not has_donor_results %}
+      <div class="no-results-card">
+        <h3>No Donors Found</h3>
+        <p>We couldn't find any available donors for <strong>{{ blood_group|default:'your selected' }}</strong> blood group.</p>
+        <a href="{% url 'find_blood' %}" class="btn-primary">Try a Different Search</a>
+      </div>
+    
+    {% else %}
+      <div class="donors-list">
+        {% for donor in donors %}
+          
+          {% ifchanged donor.state %}
+          <div class="state-group">
+            <h2 class="state-name">{{ donor.state.name|default:"Unknown State" }}</h2>
+          </div>
+          {% endifchanged %}
+          
+          <div class="donor-card">
+            <div class="donor-info">
+              <h3>{{ donor.user.get_full_name }}</h3>
+              
+              <p>
+                  {% if donor.district %}
+                      {{ donor.district.name }}
+                  {% endif %}
+                  {% if donor.district and donor.state %}
+                      , 
+                  {% endif %}
+                  {% if donor.state %}
+                      {{ donor.state.name }}
+                  {% endif %}
+                  {% if not donor.district and not donor.state %}
+                      Location not specified
+                  {% endif %}
+              </p>
+              
+              <p>Contact Number: {{ donor.phone_number }}</p>
+            </div>
+            <div class="donor-blood">
+              <div class="blood-badge">{{ donor.blood_group }}</div>
+            </div>
+            <a href="tel:{{ donor.phone_number }}" class="btn-contact">Contact</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+.results-page {
+  padding: 80px 0;
+  background: #f8f9fa;
+  min-height: 70vh;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.tab {
+  padding: 12px 30px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  color: #333;
+  font-size: 1rem;
+}
+.tab.active {
+  background: #000;
+  color: white;
+  border-color: #000;
+}
+.tab:not(.active):hover {
+  background: #f4f4f4;
+}
+
+.no-results-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.no-results-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+.no-results-card p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+.btn-primary {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #b82a46;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.state-group {
+  margin-bottom: 20px;
+}
+.state-name {
+  font-size: 1.8rem;
+  color: #b82a46;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+/* Removed district styles as we are not grouping by it */
+
+.donors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.donor-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  /* Indent the card slightly under the state */
+  margin-left: 15px; 
+}
+.donor-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+.donor-info p {
+  font-size: 1rem;
+  color: #555;
+  margin: 0;
+}
+.blood-badge {
+  background: #fbebee;
+  color: #b82a46;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  display: inline-block;
+}
+.btn-contact {
+  background: #000;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-contact:hover {
+  background: #333;
+}
+</style>
+{% endblock %}

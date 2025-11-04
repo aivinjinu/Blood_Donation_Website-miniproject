@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<section class="register-page">
+  <div class="register-header">
+    <div class="container">
+      <h1>Log New Donation</h1>
+      <p>Thank you for your contribution!</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <form method="post" class="register-form">
+      {% csrf_token %}
+      
+      <!-- Display Non-Field Errors -->
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+          {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="{{ form.donation_date.id_for_label }}">Donation Date</label>
+        {{ form.donation_date }}
+        {% for error in form.donation_date.errors %}
+          <div class="invalid-feedback">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.location.id_for_label }}">Donation Location (e.g., Hospital, Camp Name)</label>
+        {{ form.location }}
+        {% for error in form.location.errors %}
+          <div class="invalid-feedback">{{ error }}</div>
+        {% endfor %}
+      </div>
+      
+      <div class="form-group">
+        <label for="{{ form.blood_bank.id_for_label }}">Blood Bank (Optional)</label>
+        {{ form.blood_bank }}
+        <small class="form-text text-muted">Select the blood bank if you donated at one.</small>
+        {% for error in form.blood_bank.errors %}
+          <div class="invalid-feedback">{{ error }}</div>
+        {% endfor %}
+      </div>
+      
+      <div class="form-group">
+        <label for="{{ form.units.id_for_label }}">Units Donated</label>
+        {{ form.units }}
+        {% for error in form.units.errors %}
+          <div class="invalid-feedback">{{ error }}</div>
+        {% endfor %}
+      </div>
+      
+      <div class="form-group">
+        <label for="{{ form.notes.id_for_label }}">Notes (Optional)</label>
+        {{ form.notes }}
+        {% for error in form.notes.errors %}
+          <div class="invalid-feedback">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn-submit">Save Donation ✓</button>
+    </form>
+  </div>
+</section>
+
+<!-- This uses the same styles as the register_donor.html page -->
+<style>
+.register-page {
+  padding-bottom: 80px;
+}
+
+.register-header {
+  background: linear-gradient(135deg, #b82a46 0%, #7b0b2a 60%, #581023 100%);
+  padding: 40px 0;
+  color: white;
+  margin-bottom: 40px;
+}
+
+.register-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+}
+.register-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.register-form {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.name-row, .date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Style for invalid fields */
+.form-group input.is-invalid,
+.form-group select.is-invalid,
+.form-group textarea.is-invalid {
+  border-color: #dc3545;
+}
+
+.invalid-feedback {
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.btn-submit {
+  background: #000;
+  color: white;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  float: right;
+  font-size: 15px;
+}
+.btn-submit:hover {
+  background: #333;
+}
+</style>
+{% endblock %}
+
+

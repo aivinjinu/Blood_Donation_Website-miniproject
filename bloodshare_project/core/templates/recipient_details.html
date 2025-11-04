@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<section class="recipient-page">
+  <div class="blood-bg-left">
+    <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#b82a46"/>
+          <stop offset="60%" stop-color="#7b0b2a"/>
+          <stop offset="100%" stop-color="#581023"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#grad1)" d="M0,0 C150,50 250,150 350,300 C400,400 450,500 500,600 L500,800 L0,800 Z"/>
+    </svg>
+  </div>
+
+  <div class="container" style="display: flex; min-height: 600px; align-items: center;">
+    <div style="flex: 1;"></div>
+   
+    <div class="recipient-form-card">
+      <h2>Find Blood</h2>
+      <p style="color: #666; margin-bottom: 30px;">Select blood group and location to find donors and blood banks.</p>
+     
+      <form method="post" id="findBloodForm">
+        {% csrf_token %}
+       
+        <div class="form-group">
+          <label for="{{ form.blood_group.id_for_label }}">Blood Group</label>
+          {{ form.blood_group }}
+          {% for error in form.blood_group.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+        
+        <div class="form-group">
+          <label for="{{ form.state.id_for_label }}">State (Optional)</label>
+          {{ form.state }}
+          {% for error in form.state.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.district.id_for_label }}">District (Optional)</label>
+          {{ form.district }}
+          {% for error in form.district.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="btn-proceed">Proceed →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.recipient-page {
+  position: relative;
+  min-height: 700px;
+  padding: 100px 0;
+}
+.blood-bg-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 0;
+}
+.blood-bg-left svg {
+  width: 100%;
+  height: 100%;
+}
+.recipient-form-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  max-width: 400px;
+  position: relative;
+  z-index: 5;
+}
+.recipient-form-card h2 {
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #666;
+}
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.invalid-feedback {
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.btn-proceed {
+  width: 100%;
+  padding: 14px;
+  background: #000;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+}
+.btn-proceed:hover {
+  background: #333;
+}
+</style>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const stateSelect = document.getElementById('id_state');
+    const districtSelect = document.getElementById('id_district');
+    
+    // Make sure your URL name in 'core/urls.py' matches 'get_districts'
+    const districtUrl = "{% url 'get_districts' %}";
+
+    if (stateSelect && districtSelect) {
+        stateSelect.addEventListener('change', function() {
+            const stateId = this.value;
+            
+            districtSelect.innerHTML = '<option value="">---------</option>';
+            
+            if (stateId) {
+                fetch(`${districtUrl}?state_id=${stateId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        data.forEach(district => {
+                            const option = new Option(district.name, district.id);
+                            districtSelect.add(option);
+                        });
+                    })
+                    .catch(error => console.error('Error fetching districts:', error));
+            }
+        });
+    }
+});
+</script>
+
+{% endblock %}
